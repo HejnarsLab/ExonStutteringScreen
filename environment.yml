@@ -1,0 +1,27 @@
+name: exon_stuttering
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+
+dependencies:
+  # Core
+  - python=3.10
+  - pip
+
+  # Python scientific stack
+  - pandas
+  - numpy
+  - pyyaml
+
+  # Bioinformatics (Python)
+  - biopython
+  - pybedtools
+
+  # Bioinformatics (command-line tools)
+  - bedtools
+  - blast
+
+  # Misc
+  - setuptools
+

@@ -1,0 +1,89 @@
+# Dataset name:
+dataset_name: "huxu"
+gene_annotation_name: "xenoref"
+
+# names of files with genome assembly and gene annotaions
+assembly_file_name: "GCA_024206055.2.fa"
+gtf_file_name: "GCA_024206055.2_GGswu.xenoRefGene.gtf"
+
+# names of files with repeat annotations
+rmsk_file_name: "GCA_024206055.2.repeatMasker.out"
+trf_file_name: "simpleRepeat.bed"
+
+# Base directory for all annotations
+assembly_dir: "../../data/genomes/{dataset_name}"
+annotation_dir: "../../data/annotations/{dataset_name}"
+output_dir: "../../data/exon_stuttering/{dataset_name}_{gene_annotation_name}"
+
+# Define ranges to create gene list:
+# - examples: my_chrom = "CP100555.1"; my_range = (516797,685827)
+# - for whole genome, just insert "all"
+my_chrom: "all"
+my_range: "all"
+
+# Subdirectories relative to annotation_dir
+subdirs:
+  gene: "{gene_annotation_name}"
+  rep: "repeats"
+
+# Paths relative to gene_dir and rep_dir
+relative_paths:
+  
+  # GENOME ANNOTATIONS PATHS
+  # - FASTA file with genome asembly sequence
+  assembly_fasta: "{assembly_dir}/{assembly_file_name}"
+  
+  # feature name (from gene annotaion file) defining gene range (typically "transcript" or "gene")
+  gene_value: "transcript"
+  
+  # - input gtf file with gene coordinates
+  gene_file: "{gene_dir}/{gtf_file_name}"
+  
+  
+  # paths to repeat annotaions
+  rmsk_file: "{rep_dir}/{rmsk_file_name}"
+  trf_file: "{rep_dir}/{trf_file_name}"
+  rep_file: "{rep_dir}/simple_repeat_combined.bed"
+  
+  # paths for selection of analyzed exons
+  exon_file: "{gene_dir}/exon.bed"
+  output_dir: "{gene_dir}"
+  output_filename: "exon_select.bed"
+  
+  # EXON STUTTERING SCREEN PATHS
+  # - input files for exon stuttering
+  exon_bed: "{gene_dir}/exon_select.bed"
+  intron_bed: "{gene_dir}/intron.bed"
+  exon_fasta: "{gene_dir}/exon.fasta"
+  intron_fasta: "{gene_dir}/intron.fasta"
+  shuffle_intron_fasta: "{gene_dir}/shuffled_intron.fasta"
+
+  # - gene annotation output files:
+  gene_list_file: "{output_dir}/gene_name_list.txt"
+  gene_range_file: "{output_dir}/selected_genes.bed"
+  
+  #  - reports of raw BLAST output 
+  summary_file: "{output_dir}/exon_stutter_report_blast.tsv"
+  shuffle_summary_file: "{output_dir}/exon_stutter_report_blast_shuffle.tsv"
+  
+  #  - file for all raw hits from all introns
+  hit_file: "{output_dir}/exon_stutter_hits_blast.tsv"
+  shuffle_hit_file: "{output_dir}/exon_stutter_hits_blast_shuffle.tsv"
+  
+  #  - modified hits
+  out_hit_bed: "{output_dir}/exon_stutter_hits.bed"
+  out_seq: "{output_dir}/exon_stutter_seq.tsv"
+  out_hit_bed_shuffle: "{output_dir}/exon_stutter_hits_shuffle.bed"
+  out_seq_shuffle: "{output_dir}/exon_stutter_seq_shuffle.tsv"
+  
+  #  - name for interact file
+  interact_name: "huxu_exon-intron_link"
+  interact_file: "{output_dir}/exon-intron_link_hits.interact"
+  
+  # filtered hits with further gouping and characteristics
+  filtered_hits_path: "{output_dir}/exon_stutter_hits.filtered.bed"
+  annotated_df_path: "{output_dir}/exon_stutter_source-exon.tsv"
+  gene_stutter_path: "{output_dir}/exon_stutter_genes.tsv"
+
+
+
