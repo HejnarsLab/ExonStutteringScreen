@@ -184,6 +184,8 @@ The final results identify and characterize exon-derived sequence copies within 
 
 The UCSC interact files enable direct visualization of exon–intron relationships in genome browsers, while tabular outputs support downstream statistical and comparative analyses.
 
+The `results` directory contains `huxu_exon_stuttering.interact` file - a processed, ready-to-use UCSC interact file. The "exp" column contains values for hit categorization (*proximal_hits_in_unverified_genes*, *distal_hits_in_unverified_genes*, *proximal_hits_in_verified_genes*, *distal_hits_in_verified_genes*, *proximal_hits_in_verified_genes,_confident_hits*). Hit categorization is described in the referenced paper. Note that the gene categorization was done manually, while confident hits were selected by bit score filtering (>42.1). Hit categories are also discriminated by the "color" field.
+
 ---
 
 ## License
